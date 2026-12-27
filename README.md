@@ -39,7 +39,22 @@ them were kept aside while tuning.
 
 With 28 questions, the gain from embeddings is one question, so they are optional and off by default.
 
-Tables per package are in [evals/results](evals/results).
+**Does it help a small model write working code?** Not in this test. `qwen2.5-coder:3b` wrote code for
+18 version-sensitive tasks, and each answer was run against the real pinned package.
+
+| Setup | Tasks passed |
+|---|---|
+| Model alone | 11 / 18 |
+| With docs in the prompt | 8 / 18 |
+| With the checker and up to two repairs | 11 / 18 |
+| With docs, checker and repairs | 8 / 18 |
+
+The docs distracted the model: it copied names from entries that did not matter to the task. The
+checker reports the removed `sparse` and `proxies` arguments and names the replacements, but the model
+still failed those tasks. So treat `pinproof write` as an experiment. The checker's accuracy above
+does not depend on a model.
+
+Full tables are in [evals/results](evals/results).
 
 ## Use it
 
@@ -59,7 +74,7 @@ For Cursor, Claude Code and other MCP clients:
 
 The tools are `check_code`, `search_docs`, `get_symbol` and `compare_versions`. All are read-only.
 
-`pinproof write "task"` runs the full loop: find docs, let a model write code, check it, and send the
+`pinproof write "task"` runs an experimental loop: find docs, let a model write code, check it, and send the
 errors back for repair. It works with any OpenAI-compatible server. Set `PINPROOF_LLM_BASE_URL`,
 `PINPROOF_LLM_MODEL` and, if needed, `PINPROOF_LLM_API_KEY`.
 
