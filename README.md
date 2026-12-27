@@ -49,7 +49,7 @@ With 28 questions, the gain from embeddings is one question, so they are optiona
 | With the checker and up to two repairs | 11 / 18 |
 | With docs, checker and repairs | 8 / 18 |
 
-The docs distracted the model: it copied names from entries that did not matter to the task. The
+The errors suggest that the docs distracted the model into using names it did not need. The
 checker reports the removed `sparse` and `proxies` arguments and names the replacements, but the model
 still failed those tasks. So treat `pinproof write` as an experiment. The checker's accuracy above
 does not depend on a model.
