@@ -1,0 +1,68 @@
+{
+ "pandas==2.2.3": [
+  ["combine two tables on a shared key column", ["pandas.merge", "pandas.DataFrame.merge"]],
+  ["remove rows that have missing values", ["pandas.DataFrame.dropna", "pandas.Series.dropna"]],
+  ["replace missing values with a constant", ["pandas.DataFrame.fillna", "pandas.Series.fillna"]],
+  ["load a comma separated file from disk", ["pandas.read_csv"]],
+  ["stack several data frames on top of each other", ["pandas.concat"]],
+  ["turn wide columns into long rows", ["pandas.melt", "pandas.DataFrame.melt", "pandas.wide_to_long"]],
+  ["count how often each distinct value appears", ["pandas.Series.value_counts", "pandas.DataFrame.value_counts", "pandas.value_counts"]],
+  ["convert strings to dates", ["pandas.to_datetime"]],
+  ["drop repeated rows", ["pandas.DataFrame.drop_duplicates", "pandas.Series.drop_duplicates"]],
+  ["split numbers into equal width bins", ["pandas.cut"]],
+  ["save a table to a parquet file", ["pandas.DataFrame.to_parquet"]],
+  ["moving average over a window of rows", ["pandas.DataFrame.rolling", "pandas.Series.rolling"]],
+  ["order rows by the values in a column", ["pandas.DataFrame.sort_values", "pandas.Series.sort_values"]],
+  ["one hot encode a categorical column", ["pandas.get_dummies"]]
+ ],
+ "pydantic==2.10.6": [
+  ["run my own check on one field", ["pydantic.field_validator", "pydantic.functional_validators.field_validator"]],
+  ["check the whole model after all fields are set", ["pydantic.model_validator", "pydantic.functional_validators.model_validator"]],
+  ["turn a model into a plain dictionary", ["pydantic.BaseModel.model_dump"]],
+  ["build a model from a json string", ["pydantic.BaseModel.model_validate_json"]],
+  ["get the json schema of a model", ["pydantic.BaseModel.model_json_schema"]],
+  ["create a model class at runtime", ["pydantic.create_model"]],
+  ["validate a type that is not a model, such as a list of ints", ["pydantic.TypeAdapter", "pydantic.TypeAdapter.validate_python"]],
+  ["include a property in the serialized output", ["pydantic.computed_field"]],
+  ["hide a password when the model is printed", ["pydantic.SecretStr", "pydantic.Secret"]],
+  ["copy a model and change some values", ["pydantic.BaseModel.model_copy"]],
+  ["check the arguments of a function when it is called", ["pydantic.validate_call"]],
+  ["attribute that is not part of the model fields", ["pydantic.PrivateAttr"]]
+ ],
+ "scikit-learn==1.6.1": [
+  ["split data into training and test parts", ["sklearn.model_selection.train_test_split"]],
+  ["try many hyperparameter combinations with cross validation", ["sklearn.model_selection.GridSearchCV"]],
+  ["scale features to zero mean and unit variance", ["sklearn.preprocessing.StandardScaler", "sklearn.preprocessing.scale"]],
+  ["fill in missing values with the mean", ["sklearn.impute.SimpleImputer"]],
+  ["chain preprocessing and a model together", ["sklearn.pipeline.Pipeline", "sklearn.pipeline.make_pipeline"]],
+  ["apply different transformations to different columns", ["sklearn.compose.ColumnTransformer", "sklearn.compose.make_column_transformer"]],
+  ["area under the roc curve", ["sklearn.metrics.roc_auc_score", "sklearn.metrics.auc"]],
+  ["group points into k clusters", ["sklearn.cluster.KMeans", "sklearn.cluster.k_means"]],
+  ["reduce dimensions with singular value decomposition", ["sklearn.decomposition.PCA", "sklearn.decomposition.TruncatedSVD"]],
+  ["table of true versus predicted classes", ["sklearn.metrics.confusion_matrix", "sklearn.metrics.ConfusionMatrixDisplay"]],
+  ["convert text to tf-idf features", ["sklearn.feature_extraction.text.TfidfVectorizer", "sklearn.feature_extraction.text.TfidfTransformer"]],
+  ["make predicted probabilities better calibrated", ["sklearn.calibration.CalibratedClassifierCV"]]
+ ],
+ "httpx==0.28.1": [
+  ["send several requests with one connection pool", ["httpx.Client", "httpx.AsyncClient"]],
+  ["raise an exception when the server returns an error status", ["httpx.Response.raise_for_status"]],
+  ["limit how long a request may take", ["httpx.Timeout"]],
+  ["read a large response piece by piece", ["httpx.stream", "httpx.Client.stream", "httpx.Response.iter_bytes", "httpx.AsyncClient.stream"]],
+  ["fake a server in tests", ["httpx.MockTransport"]],
+  ["log in with a user name and password", ["httpx.BasicAuth"]],
+  ["cap the number of open connections", ["httpx.Limits"]],
+  ["call a wsgi app directly without a network", ["httpx.WSGITransport"]]
+ ],
+ "networkx==3.4.2": [
+  ["shortest route between two nodes with weights", ["networkx.dijkstra_path", "networkx.shortest_path", "networkx.bidirectional_dijkstra"]],
+  ["find the most important nodes like google search", ["networkx.pagerank"]],
+  ["order tasks so dependencies come first", ["networkx.topological_sort", "networkx.lexicographical_topological_sort"]],
+  ["split a graph into its separate pieces", ["networkx.connected_components"]],
+  ["cheapest set of edges that connects every node", ["networkx.minimum_spanning_tree", "networkx.minimum_spanning_edges"]],
+  ["build a graph from a pandas table", ["networkx.from_pandas_edgelist", "networkx.from_pandas_adjacency"]],
+  ["how much flow can go from a source to a sink", ["networkx.maximum_flow", "networkx.maximum_flow_value"]],
+  ["check whether a directed graph has no cycles", ["networkx.is_directed_acyclic_graph"]],
+  ["detect communities with the louvain method", ["networkx.community.louvain_communities", "networkx.algorithms.community.louvain_communities", "networkx.algorithms.community.louvain.louvain_communities"]],
+  ["random graph with a given number of nodes and edge probability", ["networkx.erdos_renyi_graph", "networkx.gnp_random_graph", "networkx.fast_gnp_random_graph", "networkx.binomial_graph"]]
+ ]
+}

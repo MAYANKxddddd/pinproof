@@ -102,6 +102,7 @@ def _note_call(call: ast.Call, surface: Surface) -> None:
         surface.rewrites_namespace |= "sys.modules" in first or "__name__" in first
     if isinstance(func, ast.Attribute) and isinstance(func.value, ast.Name):
         surface.altered_classes.add(func.value.id)
+        surface.computed_all |= func.value.id == "__all__"  # __all__.extend(...)
     for arg in [*call.args, *(k.value for k in call.keywords)]:
         if isinstance(arg, ast.Name):
             surface.altered_classes.add(arg.id)

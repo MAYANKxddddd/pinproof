@@ -4,7 +4,7 @@ For two releases of each package, the real packages are installed and imported i
 virtualenvs. Every public name found in either release is a probe, so names removed or added
 between the two are natural negatives. The index never sees the runtime answers.
 
-usage: python evals/static_vs_runtime.py dev|heldout
+usage: python evals/static_vs_runtime.py dev|heldout|quick [--min-precision 99]
 """
 
 from __future__ import annotations
@@ -45,6 +45,12 @@ SETS = {
         ("redis", "redis", "3.5.3", "5.2.1", []),
         ("matplotlib", "matplotlib", "3.6.3", "3.10.0", ["numpy<2"]),
         ("tenacity", "tenacity", "6.3.1", "9.0.0", ["six"]),
+    ],
+    # A fast subset that runs on every push and fails the build when precision drops.
+    "quick": [
+        ("click", "click", "7.1.2", "8.1.8", []),
+        ("marshmallow", "marshmallow", "3.13.0", "4.0.0", []),
+        ("pydantic", "pydantic", "1.10.21", "2.10.6", []),
     ],
 }
 
@@ -155,6 +161,12 @@ def main() -> None:
         print(rows[-1], flush=True)
     rows.append(line("**All**", total))
     print(rows[-1])
+    if "--min-precision" in sys.argv:
+        floor = float(sys.argv[sys.argv.index("--min-precision") + 1])
+        precision = 100 * total["missing_ok"] / (total["missing_ok"] + total["missing_wrong"])
+        if precision < floor:
+            raise SystemExit(f"precision {precision:.1f}% is below {floor}%")
+        return
     out = HERE / "results"
     out.mkdir(exist_ok=True)
     (out / f"static_vs_runtime_{chosen}.md").write_text("\n".join(rows) + "\n")

@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv venv -p ${{ matrix.python }} && uv pip install -e ".[dev]"
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync mypy
+      - run: uv run --no-sync pytest -q
+  accuracy-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv venv -p 3.13 && uv pip install -e ".[dev]"
+      - run: uv run --no-sync python evals/static_vs_runtime.py quick --min-precision 99
+      - run: uv run --no-sync python evals/codegen.py --references
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: docker build -t pinproof .
+      - name: Start it and check a real package
+        run: |
+          docker run -d --name app -p 8000:8000 pinproof
+          for i in $(seq 20); do curl -sf localhost:8000/healthz && break; sleep 1; done
+          curl -sf localhost:8000/v1/check -H 'content-type: application/json' \
+            -d '{"code": "import httpx\nhttpx.gett()", "requirements": "httpx==0.28.1"}' | tee out.json
+          grep -q 'httpx.get"' out.json

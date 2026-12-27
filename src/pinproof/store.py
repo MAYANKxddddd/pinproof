@@ -29,7 +29,7 @@ CREATE TABLE members (parent TEXT, name TEXT, child TEXT, inherited INTEGER,
   PRIMARY KEY (parent, name)) WITHOUT ROWID;
 CREATE TABLE literals (word TEXT PRIMARY KEY) WITHOUT ROWID;
 CREATE VIRTUAL TABLE docs USING fts5(
-  name, path, signature, doc, content='', tokenize='porter unicode61');
+  name, path, signature, summary, doc, content='', tokenize='porter unicode61');
 """
 
 
@@ -41,6 +41,12 @@ def split_identifier(text: str) -> str:
     """`readCsv_file` -> `read csv file`, so prose can match code names."""
     spaced = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])", " ", text)
     return re.sub(r"[_\W]+", " ", spaced).strip()
+
+
+def summary_line(obj: ApiObject) -> str:
+    """First paragraph of the docstring, on one line."""
+    first = re.split(r"\n\s*\n", obj.doc.strip(), maxsplit=1)[0]
+    return " ".join(first.split())[:240]
 
 
 @dataclass(frozen=True)
@@ -172,9 +178,10 @@ def write_index(index: PackageIndex, path: Path) -> None:
             if obj.public_path and (obj.doc or obj.kind in (Kind.CLASS, Kind.FUNCTION)):
                 name = obj.public_path.rsplit(".", 1)[-1]
                 db.execute(
-                    "INSERT INTO docs(rowid, name, path, signature, doc) VALUES (?,?,?,?,?)",
+                    "INSERT INTO docs(rowid, name, path, signature, summary, doc) "
+                    "VALUES (?,?,?,?,?,?)",
                     (rowid, f"{name} {split_identifier(name)}", split_identifier(obj.public_path),
-                     split_identifier(obj.signature), obj.doc),
+                     split_identifier(obj.signature), summary_line(obj), obj.doc),
                 )  # fmt: skip
         db.executemany(
             "INSERT OR IGNORE INTO members VALUES (?,?,?,?)",

@@ -44,6 +44,7 @@ STDLIB = {
               string, threading, typing, warnings)
 }  # fmt: skip
 DEPRECATED_DOC = re.compile(r"\.\. deprecated::\s*(.+)")
+TEST_MODULES = {"tests", "testing", "conftest"}
 MAX_DOC = 6000
 
 
@@ -456,7 +457,8 @@ class Indexer:
         """Give each object the shortest dotted path that has no private part."""
         children: dict[str, list[Member]] = {}
         for member in self.index.members:
-            if not member.name.startswith("_") and not member.inherited:
+            private = member.name.startswith("_") or member.name in TEST_MODULES
+            if not private and not member.inherited:
                 children.setdefault(member.parent, []).append(member)
         queue = deque((name, name) for name in self.index.import_names if name[0] != "_")
         while queue:

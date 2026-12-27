@@ -1,0 +1,36 @@
+name: evals
+# Slow and needs a model, so it runs on request instead of on every push.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Ollama model
+        default: qwen2.5-coder:3b
+permissions:
+  contents: read
+jobs:
+  retrieval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: uv venv -p 3.13 && uv pip install -e ".[dev,dense]"
+      - run: uv run --no-sync python evals/retrieval.py --dense
+      - uses: actions/upload-artifact@v7.0.2
+        with: {name: retrieval, path: evals/results/}
+  codegen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      MODEL: ${{ inputs.model }}
+      PINPROOF_LLM_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+      - run: docker run -d --name ollama -p 11434:11434 ollama/ollama
+      - run: sleep 5 && docker exec ollama ollama pull "$MODEL"
+      - run: uv venv -p 3.13 && uv pip install -e ".[dev]"
+      - run: uv run --no-sync python evals/codegen.py
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with: {name: codegen, path: evals/results/}
