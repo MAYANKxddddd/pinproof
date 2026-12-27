@@ -27,6 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.2
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc  # room for the model
       - run: docker run -d --name ollama -p 11434:11434 ollama/ollama
       - run: sleep 5 && docker exec ollama ollama pull "$MODEL"
       - run: uv venv -p 3.13 && uv pip install -e ".[dev]"
