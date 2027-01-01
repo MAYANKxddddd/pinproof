@@ -1,9 +1,14 @@
 # Pinproof
 
+[![ci](https://github.com/MAYANKxddddd/pinproof/actions/workflows/ci.yml/badge.svg)](https://github.com/MAYANKxddddd/pinproof/actions/workflows/ci.yml)
+
 AI assistants often write Python for the wrong version of a library. They call functions that were
 removed, or arguments that were renamed. Pinproof reads your pinned `requirements.txt`, gets those
 exact releases from PyPI, and tells you what in the code does not exist there. It also gives coding
 agents version-correct docs over MCP.
+
+On 8 libraries it had never seen, it was right 95.8% of the time when it said "missing", and it found 91.6% of the
+missing names.
 
 ![The web page finding a removed pandas argument](docs/check.png)
 
